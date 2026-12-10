@@ -1,6 +1,6 @@
 {
   "name": "@nstudio/nativescript-meta-wearables",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NativeScript plugin for Meta Wearables Device Access Toolkit (DAT) SDK on iOS and Android — camera streaming, motion sensors, inputs, speech, display, and voice invocations for Meta AI glasses.",
   "main": "index",
   "types": "index.d.ts",
