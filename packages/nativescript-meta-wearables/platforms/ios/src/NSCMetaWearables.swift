@@ -1275,7 +1275,7 @@ public final class NSCMetaWearables: NSObject, @unchecked Sendable {
         }
 
         guard let data = jsonString.data(using: .utf8),
-              let dict = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+              let dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
             DispatchQueue.main.async { completion("Invalid Display view JSON.") }
             return
         }
@@ -1655,7 +1655,7 @@ public final class NSCMetaWearables: NSObject, @unchecked Sendable {
         #if canImport(MWDATMockDevice)
         guard let glasses = getMockGlasses(deviceId),
               let data = jsonString.data(using: .utf8),
-              let dict = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
               let type = dict["type"] as? String else { return }
 
         let inputKit = glasses.services.input
@@ -1704,7 +1704,7 @@ public final class NSCMetaWearables: NSObject, @unchecked Sendable {
         #if canImport(MWDATMockDevice)
         guard let glasses = getMockGlasses(deviceId),
               let data = jsonString.data(using: .utf8),
-              let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return }
+              let arr = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] else { return }
 
         let samples: [MWDATMockDevice.MotionSample] = arr.map { item in
             let ts = (item["timestampNs"] as? NSNumber)?.int64Value ?? Int64(DispatchTime.now().uptimeNanoseconds)
