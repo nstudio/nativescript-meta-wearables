@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 ANDROID_SRC="${ROOT_DIR}/packages/nativescript-meta-wearables/native-src/android"
-OUT_AAR="${ROOT_DIR}/packages/nativescript-meta-wearables/platforms/android/nativescript_meta_wearables.aar"
+OUT_AAR="${ROOT_DIR}/packages/nativescript-meta-wearables/platforms/android/nsc-meta-wearables.aar"
 
 export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
 export ANDROID_SDK_ROOT="${ANDROID_HOME}"

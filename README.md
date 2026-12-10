@@ -18,7 +18,7 @@ npm run build
 
 ### Rebuilding / Verifying Native Bridges
 
-- **Android Kotlin AAR** (compiles `packages/nativescript-meta-wearables/native-src/android` against Maven Central `com.meta.wearable:mwdat-*:1.1.1` into `platforms/android/nativescript_meta_wearables.aar`):
+- **Android Kotlin AAR** (compiles `packages/nativescript-meta-wearables/native-src/android` against Maven Central `com.meta.wearable:mwdat-*:1.1.1` into `platforms/android/nsc-meta-wearables.aar`):
   ```bash
   npm run build:android-native
   ```

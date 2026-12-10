@@ -42,11 +42,5 @@
   "readmeFilename": "README.md",
   "peerDependencies": {
     "@nativescript/core": ">=8.0.0"
-  },
-  "exports": {
-    ".": {
-      "types": "./index.d.ts",
-      "default": "./index.ios.js"
-    }
   }
 }
