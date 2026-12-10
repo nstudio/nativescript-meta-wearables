@@ -1,0 +1,49 @@
+{
+  "name": "nativescript-meta-wearables",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/nativescript-meta-wearables",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "outputPath": "dist/packages/nativescript-meta-wearables",
+        "tsConfig": "packages/nativescript-meta-wearables/tsconfig.json",
+        "packageJson": "packages/nativescript-meta-wearables/package.json",
+        "main": "packages/nativescript-meta-wearables/index.d.ts",
+        "assets": [
+          "packages/nativescript-meta-wearables/*.md",
+          "packages/nativescript-meta-wearables/index.d.ts",
+          "packages/nativescript-meta-wearables/nativescript.config.ts",
+          "LICENSE",
+          {
+            "glob": "**/*",
+            "input": "packages/nativescript-meta-wearables/platforms/",
+            "output": "./platforms/"
+          }
+        ]
+      }
+    },
+    "build.all": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["node tools/scripts/build-finish.mjs nativescript-meta-wearables"],
+        "parallel": false
+      },
+      "outputs": ["{workspaceRoot}/dist/packages/nativescript-meta-wearables"],
+      "dependsOn": [
+        {
+          "target": "build",
+          "projects": "self"
+        }
+      ]
+    },
+    "test": {
+      "executor": "@nx/vitest:test",
+      "options": {
+        "configFile": "packages/nativescript-meta-wearables/vite.config.ts"
+      }
+    }
+  },
+  "tags": []
+}

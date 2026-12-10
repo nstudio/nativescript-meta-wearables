@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleDisplayName</key>
+  <string>Meta Glasses Demo</string>
+  <key>CFBundleExecutable</key>
+  <string>${EXECUTABLE_NAME}</string>
+  <key>CFBundleIdentifier</key>
+  <string>${PRODUCT_BUNDLE_IDENTIFIER}</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>${PRODUCT_NAME}</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0</string>
+  <key>CFBundleVersion</key>
+  <string>1.0</string>
+  <key>LSRequiresIPhoneOS</key>
+  <true/>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>CFBundleURLName</key>
+      <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>nsmetawearablesdemo</string>
+      </array>
+    </dict>
+  </array>
+  <key>MWDAT</key>
+  <dict>
+    <key>AppLinkURLScheme</key>
+    <string>nsmetawearablesdemo://</string>
+    <key>MetaAppID</key>
+    <string>0</string>
+    <key>Analytics</key>
+    <dict>
+      <key>OptOut</key>
+      <false/>
+    </dict>
+  </dict>
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>processing</string>
+    <string>bluetooth-central</string>
+    <string>bluetooth-peripheral</string>
+  </array>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>Needed to connect to Meta AI Glasses.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Allows your phone to connect to Meta AI Glasses over Wi-Fi for camera streaming.</string>
+  <key>NSBonjourServices</key>
+  <array>
+    <string>_bonjour._tcp</string>
+  </array>
+</dict>
+</plist>

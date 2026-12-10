@@ -1,0 +1,11 @@
+android {
+  compileSdkVersion 36
+  defaultConfig {
+    minSdkVersion 31
+    targetSdkVersion 36
+    manifestPlaceholders = [
+      mwdat_application_id: "0",
+      mwdat_client_token: "0"
+    ]
+  }
+}

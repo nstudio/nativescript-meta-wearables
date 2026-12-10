@@ -1,0 +1,16 @@
+{
+  "name": "meta-wearables-demo",
+  "private": true,
+  "main": "./src/app.ts",
+  "dependencies": {
+    "@nativescript/core": "^9.1.0",
+    "@nstudio/nativescript-meta-wearables": "file:../../packages/nativescript-meta-wearables"
+  },
+  "devDependencies": {
+    "@nativescript/android": "^9.0.0",
+    "@nativescript/ios": "^9.0.0",
+    "@nativescript/types": "^9.1.0",
+    "@nativescript/webpack": "^5.0.42",
+    "typescript": "~5.8.0"
+  }
+}

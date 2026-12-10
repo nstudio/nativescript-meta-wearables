@@ -1,0 +1,52 @@
+{
+  "name": "@nstudio/nativescript-meta-wearables",
+  "version": "0.1.0",
+  "description": "NativeScript plugin for Meta Wearables Device Access Toolkit (DAT) SDK on iOS and Android — camera streaming, motion sensors, inputs, speech, display, and voice invocations for Meta AI glasses.",
+  "main": "index",
+  "types": "index.d.ts",
+  "nativescript": {
+    "platforms": {
+      "ios": "9.0.0",
+      "android": "9.0.0"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nstudio/nativescript-meta-wearables.git"
+  },
+  "keywords": [
+    "NativeScript",
+    "Meta",
+    "Meta Wearables",
+    "Meta Glasses",
+    "Ray-Ban Meta",
+    "Oakley Meta",
+    "MWDAT",
+    "DAT",
+    "wearables",
+    "camera",
+    "motion",
+    "speech",
+    "iOS",
+    "Android"
+  ],
+  "author": {
+    "name": "nStudio",
+    "email": "oss@nstudio.io"
+  },
+  "bugs": {
+    "url": "https://github.com/nstudio/nativescript-meta-wearables/issues"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/nstudio/nativescript-meta-wearables",
+  "readmeFilename": "README.md",
+  "peerDependencies": {
+    "@nativescript/core": ">=8.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.ios.js"
+    }
+  }
+}

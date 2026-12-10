@@ -1,0 +1,54 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" navigatingTo="onNavigatingTo">
+  <ActionBar title="Meta Wearables Demo" />
+
+  <ScrollView>
+    <StackLayout padding="16">
+      <StackLayout class="card">
+        <Label text="{{ 'Registration: ' + registrationState }}" class="mono" />
+        <Label text="{{ 'Session: ' + sessionState }}" class="mono" />
+        <Label text="{{ 'Stream: ' + streamState + ' (' + frameCount + ' frames)' }}" class="mono" />
+        <Label text="{{ 'Status: ' + statusText }}" textWrap="true" marginTop="6" color="#98c379" />
+      </StackLayout>
+
+      <Label text="CONNECTION &amp; REGISTRATION" class="section-title" />
+      <GridLayout columns="*, *" rows="auto, auto">
+        <Button row="0" col="0" text="Register" tap="{{ onRegister }}" class="secondary" />
+        <Button row="0" col="1" text="Request Camera" tap="{{ onRequestCameraPermission }}" class="secondary" />
+        <Button row="1" col="0" text="Connect" tap="{{ onConnect }}" class="primary" />
+        <Button row="1" col="1" text="Disconnect" tap="{{ onDisconnect }}" class="secondary" />
+      </GridLayout>
+
+      <Label text="CAMERA PREVIEW" class="section-title" />
+      <StackLayout class="card">
+        <Image src="{{ previewImage }}" height="220" stretch="aspectFit" backgroundColor="#05070b" />
+        <GridLayout columns="*, *, *" marginTop="8">
+          <Button col="0" text="Start Cam" tap="{{ onStartCamera }}" class="primary" />
+          <Button col="1" text="Stop Cam" tap="{{ onStopCamera }}" class="secondary" />
+          <Button col="2" text="Photo" tap="{{ onCapturePhoto }}" class="secondary" />
+        </GridLayout>
+      </StackLayout>
+
+      <Label text="MOTION, INPUTS &amp; SPEECH" class="section-title" />
+      <StackLayout class="card">
+        <Label text="{{ 'Motion: ' + motionText }}" class="mono" textWrap="true" />
+        <Label text="{{ 'Input: ' + inputText }}" class="mono" textWrap="true" marginTop="4" />
+        <Label text="{{ 'Speech: ' + speechText }}" class="mono" textWrap="true" marginTop="4" />
+        <GridLayout columns="*, *, *" marginTop="8">
+          <Button col="0" text="Motion" tap="{{ onToggleMotion }}" class="secondary" />
+          <Button col="1" text="Inputs" tap="{{ onToggleInputs }}" class="secondary" />
+          <Button col="2" text="Speech" tap="{{ onToggleSpeech }}" class="secondary" />
+        </GridLayout>
+      </StackLayout>
+
+      <Label text="MOCK DEVICE KIT (NO HARDWARE NEEDED)" class="section-title" />
+      <StackLayout class="card">
+        <GridLayout columns="*, *" rows="auto, auto">
+          <Button row="0" col="0" text="Setup Mock Glasses" tap="{{ onSetupMock }}" class="primary" />
+          <Button row="0" col="1" text="Sim Speech" tap="{{ onSimulateSpeech }}" class="secondary" />
+          <Button row="1" col="0" text="Sim Motion" tap="{{ onSimulateMotion }}" class="secondary" />
+          <Button row="1" col="1" text="Sim Nav Input" tap="{{ onSimulateInput }}" class="secondary" />
+        </GridLayout>
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+</Page>

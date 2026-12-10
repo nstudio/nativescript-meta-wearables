@@ -1,0 +1,227 @@
+name: Publish to npm (OIDC)
+
+# Publishes @nstudio/nativescript-meta-wearables using npm Trusted Publishing (OIDC),
+# tags the release, and creates a GitHub Release with release notes.
+#
+# One-time setup on npmjs.com:
+#   Package Settings -> Trusted Publisher -> GitHub Actions:
+#     Organization or user: nstudio
+#     Repository:           nativescript-meta-wearables
+#     Workflow filename:    publish.yml
+#     Environment name:     npm-publish
+#
+# Release flow:
+#   1. Update CHANGELOG.md (optional; auto-falls back to git log) and push to main.
+#   2. Trigger this workflow via workflow_dispatch with dry_run=true to verify the build & tarball.
+#   3. Re-run with dry_run=false to publish via OIDC and create the GitHub Release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (leave empty to use packages/nativescript-meta-wearables/package.json)'
+        required: false
+        default: ''
+        type: string
+      dist_tag:
+        description: 'npm dist-tag'
+        required: true
+        default: 'latest'
+        type: choice
+        options:
+          - latest
+          - next
+          - alpha
+      dry_run:
+        description: 'Test, build, and pack without publishing to npm or creating a GitHub Release'
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PACKAGE_NAME: '@nstudio/nativescript-meta-wearables'
+  PACKAGE_DIR: packages/nativescript-meta-wearables
+  DIST_DIR: dist/packages/nativescript-meta-wearables
+  NX_DAEMON: 'false'
+
+jobs:
+  build-native-android:
+    name: Build Android Kotlin Bridge (MWDAT 1.1.1)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java 21
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build Android AAR
+        run: bash tools/scripts/build-android-native.sh
+
+      - name: Upload Android AAR artifact
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: android-aar
+          path: packages/nativescript-meta-wearables/platforms/android/nativescript_meta_wearables.aar
+          if-no-files-found: error
+
+  publish:
+    name: ${{ inputs.dry_run && 'Pack (dry run)' || 'Publish to npm (OIDC) & Release' }}
+    needs: [build-native-android]
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.dry_run && 'npm-publish-dry-run' || 'npm-publish' }}
+    permissions:
+      contents: write # Required to create git tags and GitHub Releases
+      id-token: write # Required for npm Trusted Publishing (OIDC) & provenance
+    steps:
+      - name: Require main for a real publish
+        if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::Publishing is only allowed from main (got ${{ github.ref }}). Re-run with dry_run to test other refs."
+          exit 1
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Download built Android AAR
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: android-aar
+          path: packages/nativescript-meta-wearables/platforms/android
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: npm
+
+      - name: Update npm (required for OIDC trusted publishing)
+        run: npm install -g npm@^11.5.1
+
+      - name: Install workspace dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Resolve and sync version
+        id: meta
+        run: |
+          set -euo pipefail
+          INPUT_VERSION="${{ inputs.version }}"
+          if [[ -n "$INPUT_VERSION" ]]; then
+            node tools/scripts/set-version.mjs "$INPUT_VERSION"
+          fi
+          VERSION=$(node -p "require('./${PACKAGE_DIR}/package.json').version")
+          TAG_NAME="v${VERSION}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: ${VERSION} (tag ${TAG_NAME})"
+
+      - name: Typecheck & Test
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build package
+        run: npm run build
+
+      - name: Pack & verify tarball
+        id: pack
+        run: |
+          set -euo pipefail
+          npm run pack -- packed
+          TGZ=$(ls packed/*.tgz)
+          echo "tgz=./${TGZ}" >> "$GITHUB_OUTPUT"
+          ls -lh packed/
+          tar -xzf "$TGZ" -O package/package.json | node -e "
+            const p = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+            if (p.name !== '${PACKAGE_NAME}') { console.error('name mismatch: ' + p.name); process.exit(1); }
+            if (p.version !== '${{ steps.meta.outputs.version }}') { console.error('version mismatch: ' + p.version); process.exit(1); }
+            console.log('tarball OK: ' + p.name + '@' + p.version);
+          "
+
+      - name: Publish via npm OIDC Trusted Publishing
+        id: npm_publish
+        if: ${{ !inputs.dry_run }}
+        env:
+          NPM_CONFIG_PROVENANCE: true
+          NODE_AUTH_TOKEN: ''
+        run: |
+          set -euo pipefail
+          unset NODE_AUTH_TOKEN
+          rm -f ~/.npmrc || true
+          VERSION="${{ steps.meta.outputs.version }}"
+          if npm view "${PACKAGE_NAME}@${VERSION}" version >/dev/null 2>&1; then
+            echo "::notice::${PACKAGE_NAME}@${VERSION} is already published on npm — skipping publish"
+            STATUS=already-published
+          else
+            npm publish "${{ steps.pack.outputs.tgz }}" --access public --tag "${{ inputs.dist_tag }}"
+            STATUS=published
+          fi
+          echo "status=${STATUS}" >> "$GITHUB_OUTPUT"
+          echo "### ${PACKAGE_NAME}@${VERSION} (\`${{ inputs.dist_tag }}\`): ${STATUS}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate changelog & publish GitHub Release
+        if: ${{ !inputs.dry_run && steps.npm_publish.outputs.status != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.meta.outputs.version }}"
+          TAG_NAME="${{ steps.meta.outputs.tag }}"
+          TITLE="${PACKAGE_NAME} ${VERSION}"
+
+          node tools/scripts/generate-changelog.mjs \
+            --version "$VERSION" \
+            --dist-tag "${{ inputs.dist_tag }}" \
+            --out release-notes.md
+
+          cat release-notes.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git rev-parse "$TAG_NAME" >/dev/null 2>&1; then
+            git tag -a "$TAG_NAME" -m "${PACKAGE_NAME}@${VERSION}"
+            git push origin "$TAG_NAME"
+          fi
+
+          FLAGS=()
+          if [[ "$VERSION" == *-* ]]; then
+            FLAGS+=(--prerelease)
+          fi
+
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release edit "$TAG_NAME" --title "$TITLE" --notes-file release-notes.md "${FLAGS[@]}"
+          else
+            gh release create "$TAG_NAME" --title "$TITLE" --notes-file release-notes.md --verify-tag "${FLAGS[@]}"
+          fi
+
+      - name: Dry-run summary & release notes preview
+        if: ${{ inputs.dry_run }}
+        run: |
+          node tools/scripts/generate-changelog.mjs \
+            --version "${{ steps.meta.outputs.version }}" \
+            --dist-tag "${{ inputs.dist_tag }}" \
+            --out release-notes.md
+          echo "Dry run complete — tested, built and packed (nothing published):"
+          ls -lh packed/
+          echo
+          cat release-notes.md
+          {
+            echo "### Dry run: ${PACKAGE_NAME}@${{ steps.meta.outputs.version }} (\`${{ inputs.dist_tag }}\`)"
+            echo
+            cat release-notes.md
+          } >> "$GITHUB_STEP_SUMMARY"

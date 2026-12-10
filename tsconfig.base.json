@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": true,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "noEmitHelpers": true,
+    "target": "ES2020",
+    "module": "ESNext",
+    "lib": ["ESNext", "dom"],
+    "strict": false,
+    "types": ["node"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "paths": {
+      "@nstudio/nativescript-meta-wearables": ["./packages/nativescript-meta-wearables/index.d.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp", "dist"]
+}

@@ -1,0 +1,47 @@
+Page {
+  background-color: #0b0e14;
+  color: #f3f5f8;
+}
+
+ActionBar {
+  background-color: #111622;
+  color: #f3f5f8;
+}
+
+.section-title {
+  font-size: 13;
+  font-weight: bold;
+  color: #8b9bb4;
+  margin-top: 14;
+  margin-bottom: 6;
+}
+
+.card {
+  background-color: #151c2c;
+  border-radius: 12;
+  padding: 12;
+  margin-bottom: 10;
+}
+
+.mono {
+  font-family: monospace;
+  font-size: 12;
+  color: #cde2ff;
+}
+
+Button.primary {
+  background-color: #2d7ff9;
+  color: #ffffff;
+  border-radius: 8;
+  font-weight: bold;
+  padding: 10 14;
+  margin: 4;
+}
+
+Button.secondary {
+  background-color: #243047;
+  color: #e4ebf5;
+  border-radius: 8;
+  padding: 10 14;
+  margin: 4;
+}

@@ -1,0 +1,36 @@
+{
+  "name": "nativescript-meta-wearables-workspace",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "node tools/scripts/postinstall.js",
+    "build": "nx run nativescript-meta-wearables:build.all",
+    "test": "nx test nativescript-meta-wearables",
+    "typecheck": "tsc -p packages/nativescript-meta-wearables/tsconfig.json --noEmit",
+    "lint": "nx lint nativescript-meta-wearables",
+    "build:android-native": "bash tools/scripts/build-android-native.sh",
+    "verify:ios-native": "bash tools/scripts/verify-ios-native.sh",
+    "pack": "node tools/scripts/pack.mjs",
+    "version:sync": "node tools/scripts/set-version.mjs"
+  },
+  "devDependencies": {
+    "@nativescript/core": "^9.1.0",
+    "@nativescript/types": "^9.1.0",
+    "@nativescript/webpack": "^5.0.42",
+    "@nx/eslint": "^22.3.3",
+    "@nx/eslint-plugin": "^22.3.3",
+    "@nx/js": "^22.3.3",
+    "@nx/vitest": "^22.3.3",
+    "@nx/workspace": "^22.3.3",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "fs-extra": "^11.3.0",
+    "nx": "^22.3.3",
+    "prettier": "^3.5.0",
+    "typescript": "~5.8.0",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.16"
+  }
+}

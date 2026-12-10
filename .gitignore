@@ -1,0 +1,22 @@
+node_modules/
+dist/
+tmp/
+packed/
+coverage/
+.nx/
+.DS_Store
+*.log
+*.tgz
+release-notes.md
+section.md
+
+# NativeScript app build outputs
+apps/*/platforms/
+apps/*/hooks/
+apps/*/node_modules/
+
+# Android Gradle local build artifacts
+**/native-src/android/.gradle/
+**/native-src/android/build/
+**/native-src/android/library/build/
+**/native-src/android/local.properties
