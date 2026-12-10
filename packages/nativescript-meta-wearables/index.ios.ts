@@ -170,8 +170,8 @@ declare class NSCMetaWearables extends NSObject {
   mockSetCapturedPhotoFileFileUri(deviceId: string, fileUri: string): void;
   mockTapCaptouch(deviceId: string): void;
   mockTapAndHoldCaptouch(deviceId: string): void;
-  mockSimulateInputJson(deviceId: string, jsonString: string): void;
-  mockSimulateMotionFeedJson(deviceId: string, jsonString: string): void;
+  mockSimulateInputJsonJsonString(deviceId: string, jsonString: string): void;
+  mockSimulateMotionFeedJsonJsonString(deviceId: string, jsonString: string): void;
   mockSimulateSpeechTextIsFinalConfidence(
     deviceId: string,
     text: string,
@@ -321,11 +321,11 @@ export class MetaWearablesMock extends MetaWearablesMockBase {
   }
 
   simulateInput(deviceId: string, input: MockInputSimulation): void {
-    this.native.mockSimulateInputJson(deviceId, JSON.stringify(input));
+    this.native.mockSimulateInputJsonJsonString(deviceId, JSON.stringify(input));
   }
 
   simulateMotionFeed(deviceId: string, samples: MockMotionSampleInput[]): void {
-    this.native.mockSimulateMotionFeedJson(deviceId, JSON.stringify(samples));
+    this.native.mockSimulateMotionFeedJsonJsonString(deviceId, JSON.stringify(samples));
   }
 
   simulateSpeech(deviceId: string, text: string, isFinal = true, confidence = 0.95): void {
